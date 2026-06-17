@@ -1,0 +1,86 @@
+" ─────────────────────────────────────────────────────────────────────────────
+" Podstawowe ustawienia Vim/Neovim
+" ─────────────────────────────────────────────────────────────────────────────
+
+" Wyłącz kompatybilność z Vi
+set nocompatible
+
+" Prawdziwe tabulatory i wcięcia
+set noexpandtab       " wstawia znak tab zamiast spacji
+set tabstop=4         " szerokość tabulatora = 4 spacje
+set shiftwidth=4      " >> i << przesuwają o 4
+set softtabstop=0     " Tab w Insert Mode = prawdziwy '\t'
+set autoindent        " kopiuj wcięcie z poprzedniej linii
+set smartindent       " inteligentne wcięcia w kodzie
+
+" Wygląd i nawigacja
+set number            " numeruj linie
+set relativenumber    " względne numerowanie
+set cursorline        " podświetl bieżącą linię
+set nowrap            " nie zawijaj linii
+set hlsearch          " podświetl wyszukiwanie
+
+" Ścieżki do szablonów
+let g:template_dir = expand('~/.vim/templates/')
+
+" ─────────────────────────────────────────────────────────────────────────────
+" Automatyczne nagłówki 42 (skeleton42.c)
+" ─────────────────────────────────────────────────────────────────────────────
+autocmd BufNewFile *.c,*.h 0r ~/.vim/templates/skeleton42.c
+autocmd BufNewFile *.c,*.h call Rename42Header()
+
+function! Rename42Header()
+  let l:fname = expand('%:t')
+  let l:user  = $USER
+  let l:date  = strftime("%Y/%m/%d %H:%M:%S")
+  silent! %s/{FILE}/\=l:fname/g
+  silent! %s/{USER}/\=l:user/g
+  silent! %s/{DATE}/\=l:date/g
+endfunction
+
+" ─────────────────────────────────────────────────────────────────────────────
+" Skrót do uruchomienia Norminette
+" ─────────────────────────────────────────────────────────────────────────────
+nnoremap <Leader>n :!norminette %<CR>
+
+" ─────────────────────────────────────────────────────────────────────────────
+" Plugin manager: vim-plug (https://github.com/junegunn/vim-plug)
+" ─────────────────────────────────────────────────────────────────────────────
+call plug#begin('~/.local/share/nvim/plugged')
+
+" Ułatwienia pisania kodu C
+Plug 'preservim/nerdtree'         " eksplorator plików
+Plug 'vim-airline/vim-airline'    " statusline
+Plug 'jiangmiao/auto-pairs'       " automatyczne pary nawiasów
+Plug 'dense-analysis/ale'         " asynchroniczne lintowanie (może podłączyć Norminette)
+Plug 'scrooloose/syntastic'       " alternatywa dla ALE
+
+" Syntax i kolorowanie
+Plug 'sheerun/vim-polyglot'
+
+call plug#end()
+
+" ─────────────────────────────────────────────────────────────────────────────
+" ALE / Syntastic: lintowanie w tle
+" ─────────────────────────────────────────────────────────────────────────────
+let g:ale_linters = {
+\   'c': ['gcc', 'norminette'],
+\}
+let g:ale_fixers = {
+\   'c': ['remove_trailing_lines', 'trim_whitespace'],
+\}
+let g:ale_fix_on_save = 1
+
+" ─────────────────────────────────────────────────────────────────────────────
+" Fuzzy finder (opcjonalnie)
+" ─────────────────────────────────────────────────────────────────────────────
+" Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+" Plug 'junegunn/fzf.vim'
+
+" ─────────────────────────────────────────────────────────────────────────────
+" Inne przydatne ustawienia
+" ─────────────────────────────────────────────────────────────────────────────
+syntax on                             " włącz kolorowanie składni
+filetype plugin indent on            " włącz pluginy dla typów plików
+set wildmenu                         " rozszerzona autouzupełnianie
+set backspace=indent,eol,start        " poprawne działanie backspace

@@ -1,0 +1,5 @@
+# Tmux plugins - zarządzane przez tpm
+config/tmux/plugins/
+
+# Backup pliki
+*.bak.*
