@@ -1,6 +1,33 @@
 # dotfiles
 
-Konfiguracje dla Arch Linux + Hyprland. Działa też na każdym innym Linuksie.
+Konfiguracje dla Arch Linux + Hyprland. Działa na każdym Linuksie — zero sudo.
+
+## Nowy komputer — szybki start
+
+```bash
+# 1. Sklonuj repo
+git clone git@github.com:chObOkOza/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+
+# 2. Zainstaluj symlinki (wybierz co potrzebujesz)
+./install.sh               # wszystko
+./install.sh nvim tmux zsh starship   # minimum na 42
+
+# 3. Zainstaluj binarki (każda bez sudo)
+# Neovim
+wget https://github.com/neovim/neovim/releases/latest/download/nvim.appimage \
+  -O ~/.local/bin/nvim && chmod +x ~/.local/bin/nvim
+
+# Tmux + tpm
+brew install tmux 2>/dev/null || apt install tmux 2>/dev/null
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+
+# Starship
+curl -sS https://starship.rs/install.sh | sh -s -- -b ~/.local/bin
+```
+
+Po uruchomieniu nvim: LazyVim sam doinstaluje pluginy  
+W tmux: `prefix + I` zainstaluje pluginy (resurrect, continuum)
 
 ## Zawartość
 
@@ -76,3 +103,17 @@ W 42 może nie działać bez GPU/OpenGL. Alternatywy:
 
 - **omarchy** — motywy w repo są skopiowane bezpośrednio, nie wymagają omarchy
 - **tpm** — pluginy tmux (resurrect, continuum) instaluje się przez tpm
+
+## Bezpieczeństwo
+
+API keys i sekrety trzymaj poza repo. `.bashrc` **nie jest** w dotfiles (są w nim `OPENROUTER_API_KEY` i `DEEPSEEK_API_KEY`).
+
+Jak chcesz trzymać sekrety razem z dotfiles ale bezpiecznie:
+```bash
+# ~/.secrets (NIE w repo, dodaj do .gitignore)
+export OPENROUTER_API_KEY='sk-or-v1-...'
+export DEEPSEEK_API_KEY='sk-...'
+
+# W ~/.zshrc lub ~/.bashrc:
+source ~/.secrets
+```
