@@ -102,3 +102,5 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+export GHOSTTY_RESOURCES_DIR="$HOME/.local/bin/ghostty-app/bin/ghostty"
+export PATH="$HOME/.local/bin:$PATH"
